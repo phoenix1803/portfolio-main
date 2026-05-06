@@ -47,7 +47,7 @@ export function LoaderSequence() {
                     className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-background"
                 >
                     <div className="noise-overlay z-0" />
-                    
+
                     {/* 80% screen image container */}
                     <div className="relative z-10 w-[90vw] h-[70vh] sm:w-[80vw] sm:h-[80vh] overflow-hidden rounded-[2rem] sm:rounded-[3rem] shadow-glow">
                         <div className="absolute inset-0 bg-black/40 z-10 mix-blend-multiply" /> {/* Darken image for text contrast */}
@@ -55,18 +55,18 @@ export function LoaderSequence() {
                             images={sketchImages}
                             interval={250}
                             renderImage={(src) => (
-                                <motion.img 
+                                <motion.img
                                     key={src}
                                     initial={{ opacity: 0, scale: 1.05 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     transition={{ duration: 0.8 }}
-                                    src={src} 
-                                    alt="Loader showcase" 
-                                    className="absolute inset-0 h-full w-full object-cover" 
+                                    src={src}
+                                    alt="Loader showcase"
+                                    className="absolute inset-0 h-full w-full object-cover"
                                 />
                             )}
                         />
-                        
+
                         {/* Text floating on top of the image */}
                         <div className="absolute inset-0 z-20 flex items-center justify-center px-6 text-center">
                             <motion.div

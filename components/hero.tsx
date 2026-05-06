@@ -7,7 +7,7 @@ export function Hero() {
     const ref = React.useRef<HTMLDivElement | null>(null);
     const x = useMotionValue(0);
     const y = useMotionValue(0);
-    
+
     // Smooth, subtle 3D tilt
     const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [15, -15]), { stiffness: 150, damping: 20 });
     const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-15, 15]), { stiffness: 150, damping: 20 });
@@ -30,9 +30,9 @@ export function Hero() {
             </div>
 
             <div className="relative z-10 w-full max-w-7xl px-6 sm:px-8 lg:px-12 flex flex-col items-center text-center">
-                
+
                 {/* Minimal Header */}
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 0.2 }}
@@ -51,7 +51,7 @@ export function Hero() {
                     style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
                     className="relative w-full perspective-1000"
                 >
-                    <h1 
+                    <h1
                         className="text-display text-[clamp(4rem,18vw,14rem)] font-bold leading-[0.85] tracking-[-0.04em] text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/40 drop-shadow-sm"
                         style={{ transform: "translateZ(50px)" }}
                     >
@@ -62,7 +62,7 @@ export function Hero() {
                 </motion.div>
 
                 {/* Subtitle & Intent */}
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 0.4 }}
