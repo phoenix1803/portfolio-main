@@ -1,56 +1,38 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
 import { projects } from "@/data/site";
 
 export function ProjectGrid() {
     return (
-        <section className="px-6 py-20 sm:px-8 lg:px-12">
-            <div className="mx-auto max-w-7xl">
-                <div className="grid gap-5 md:grid-cols-2">
-                    {projects.map((project, index) => (
-                        <article
-                            key={project.id}
-                            className={`group relative overflow-hidden rounded-[2rem] border border-white/10 bg-surface ${project.featured ? "md:col-span-2" : ""}`}
-                        >
-                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(168,85,247,0.16),_transparent_44%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                            <div className="grid min-h-[24rem] gap-0 lg:grid-cols-[1.1fr_0.9fr]">
-                                <div className="relative min-h-[18rem] overflow-hidden">
-                                    <Image
-                                        src={project.image}
-                                        alt={project.title}
-                                        fill
-                                        priority={index < 2}
-                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                    />
-                                </div>
-                                <div className="flex flex-col justify-between gap-6 p-6 sm:p-8">
-                                    <div>
-                                        <p className="text-xs uppercase tracking-[0.3em] text-muted">{project.category}</p>
-                                        <h3 className="mt-4 text-display text-3xl font-semibold tracking-tight sm:text-4xl">{project.title}</h3>
-                                        <p className="mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base">{project.summary}</p>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        {project.techStack.map((tech) => (
-                                            <span key={tech} className="rounded-full border border-white/10 bg-black/20 px-3 py-1 text-xs text-foreground/90">
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-                                    <div className="flex gap-3 text-sm">
-                                        <Link className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-background transition-transform hover:-translate-y-0.5" href={project.liveUrl}>
-                                            Live <ArrowUpRight className="size-4" />
-                                        </Link>
-                                        <Link className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-foreground transition-colors hover:border-accent hover:text-accent" href={project.repositoryUrl}>
-                                            Code <ArrowUpRight className="size-4" />
-                                        </Link>
-                                    </div>
-                                </div>
-                            </div>
-                        </article>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <div className="space-y-16">
+            {projects.map((p, i) => (
+                <motion.div
+                    key={p.id}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
+                    viewport={{ once: true }}
+                    className="group border-2 border-stone-900 p-8 md:p-10 bg-white hover:bg-[#1a1a1a] hover:text-[#f7f5f0] transition-colors duration-500 shadow-[8px_8px_0_#1a1a1a] hover:shadow-[12px_12px_0_#ff4d00] -translate-x-1 -translate-y-1 hover:-translate-x-2 hover:-translate-y-2 cursor-pointer"
+                >
+                    <div className="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-4">
+                        <h3 className="text-3xl font-display font-black uppercase tracking-tight group-hover:text-accent transition-colors">
+                            {p.title}
+                        </h3>
+                        <span className="text-xs font-mono font-bold uppercase bg-stone-200 text-stone-900 px-3 py-2 group-hover:bg-accent group-hover:text-white transition-colors self-start md:self-auto">
+                            {p.category}
+                        </span>
+                    </div>
+                    <p className="font-medium text-lg text-stone-600 group-hover:text-stone-300 transition-colors">
+                        {p.summary}
+                    </p>
+                    <div className="mt-8 flex gap-4 text-xs font-mono font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="text-accent">View Project ↗</span>
+                        <span className="text-stone-500">2025</span>
+                    </div>
+                </motion.div>
+            ))}
+        </div>
     );
 }

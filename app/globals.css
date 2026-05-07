@@ -3,14 +3,15 @@
 @tailwind utilities;
 
 :root {
-    --bg-primary: #09090b;
-    --bg-surface: #18181b;
-    --text-primary: #fafafa;
-    --text-muted: #a1a1aa;
-    --accent-brand: #a855f7;
-    --border-subtle: #27272a;
+    --bg-primary: #f5f5f4; /* stone-100 */
+    --bg-surface: #e7e5e4; /* stone-200 */
+    --text-primary: #1c1917; /* stone-900 */
+    --text-muted: #78716c; /* stone-500 */
+    --accent-brand: #ff4d00;
+    --border-subtle: #d6d3d1; /* stone-300 */
     --font-display: "Syne";
     --font-body: "Space Grotesk";
+    --font-playful: "Chewy";
 }
 
 html {
@@ -19,11 +20,7 @@ html {
 
 body {
     min-height: 100vh;
-    background:
-        radial-gradient(circle at top, rgba(168, 85, 247, 0.12), transparent 36%),
-        radial-gradient(circle at 78% 18%, rgba(129, 140, 248, 0.12), transparent 28%),
-        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.04), transparent 25%),
-        var(--bg-primary);
+    background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-body), sans-serif;
 }
@@ -34,29 +31,50 @@ body {
 
 ::selection {
     background: var(--accent-brand);
-    color: #000;
-}
-
-.noise-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.08;
-    mix-blend-mode: soft-light;
-    background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
-    background-size: 3px 3px;
-    animation: grain 8s steps(10) infinite;
+    color: #fff;
 }
 
 .text-display {
     font-family: var(--font-display), serif;
 }
 
+.text-playful {
+    font-family: var(--font-playful), serif;
+}
+
 .glass-panel {
-    background: rgba(24, 24, 27, 0.74);
+    background: rgba(255, 255, 255, 0.4);
     backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 24px 96px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+/* Scroll Reveal Animations */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.9) translateY(40px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-scale.in-view {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.text-outline {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
 }
 
 .focus-ring:focus-visible {
@@ -139,8 +157,8 @@ body {
 
 .minimap-item-info {
     padding: 1rem 1.1rem;
-    background: rgba(24, 24, 27, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 1rem;
     margin-bottom: 0.75rem;
     backdrop-filter: blur(14px);

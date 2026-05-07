@@ -1,36 +1,46 @@
-import { Code2, Sparkles, Trophy } from "lucide-react";
-import { achievements } from "@/data/site";
+"use client";
 
-const icons = {
-    Code2,
-    Sparkles,
-    Trophy,
-};
+import React from "react";
+import { motion } from "framer-motion";
+import { achievements } from "@/data/site";
+import { ChartRadar } from "@/components/chart-radar";
 
 export function AchievementsGrid() {
     return (
-        <section className="px-6 py-20 sm:px-8 lg:px-12">
-            <div className="mx-auto max-w-7xl space-y-8">
-                <div className="max-w-3xl space-y-4">
-                    <p className="text-xs uppercase tracking-[0.35em] text-muted">Achievements</p>
-                    <h2 className="text-display text-4xl font-semibold tracking-tight sm:text-5xl">Signals that matter</h2>
-                    <p className="text-sm leading-7 text-muted sm:text-base">Competitive programming, Kaggle, and hackathon outcomes become visual proof points instead of plain stats.</p>
-                </div>
-                <div className="grid gap-4 md:grid-cols-3">
-                    {achievements.map((item) => {
-                        const Icon = icons[item.icon as keyof typeof icons];
+        <div>
+            <ul className="list-none space-y-6 mb-16 text-lg">
+                {achievements.map((a, i) => (
+                    <motion.li
+                        key={a.platform}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: i * 0.1 }}
+                        viewport={{ once: true }}
+                        className="flex items-start gap-4 font-bold text-stone-700"
+                    >
+                        <span className="text-accent mt-1 animate-pulse">✦</span>
+                        <span>
+                            {a.platform}: <span className="text-stone-900">{a.value}</span> · {a.metric}
+                        </span>
+                    </motion.li>
+                ))}
+            </ul>
 
-                        return (
-                            <div key={item.platform} className="glass-panel rounded-[2rem] p-6">
-                                <Icon className="size-6 text-accent" />
-                                <p className="mt-6 text-xs uppercase tracking-[0.3em] text-muted">{item.platform}</p>
-                                <p className="mt-3 text-2xl font-medium text-foreground text-display">{item.value}</p>
-                                <p className="mt-3 text-sm leading-7 text-muted">{item.metric}</p>
-                            </div>
-                        );
-                    })}
+            <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true }}
+                className="bg-white p-8 border-2 border-stone-900 shadow-[8px_8px_0_#1a1a1a]"
+            >
+                <h3 className="text-sm font-black uppercase tracking-widest mb-6 text-center">Skill Taxonomy</h3>
+                <div className="h-[350px]">
+                    <ChartRadar />
                 </div>
-            </div>
-        </section>
+                <p className="text-xs font-bold text-stone-500 mt-6 text-center tracking-wide uppercase">
+                    Visualizing the balance between engineering logic and artistic intuition.
+                </p>
+            </motion.div>
+        </div>
     );
 }

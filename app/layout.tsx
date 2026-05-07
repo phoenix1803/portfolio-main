@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Syne, Space_Grotesk } from "next/font/google";
+import { Syne, Space_Grotesk, Chewy } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "./providers";
 import { SiteFrame } from "@/components/site-frame";
@@ -16,6 +16,12 @@ const body = Space_Grotesk({
     variable: "--font-body",
 });
 
+const playful = Chewy({
+    subsets: ["latin"],
+    weight: ["400"],
+    variable: "--font-playful",
+});
+
 export const metadata: Metadata = {
     title: "Prakhar Chandra | Web Developer and Gen AI Engineer",
     description: "A crafted portfolio for projects, freelance work, research, achievements, gallery, and quick links.",
@@ -23,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" className={`${display.variable} ${body.variable}`}>
+        <html lang="en" className={`${display.variable} ${body.variable} ${playful.variable}`}>
             <body>
                 <AppProviders>
                     <SiteFrame>{children}</SiteFrame>

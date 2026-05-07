@@ -1,28 +1,35 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
 import { freelanceWork } from "@/data/site";
 
 export function FreelanceList() {
     return (
-        <section className="px-6 py-20 sm:px-8 lg:px-12">
-            <div className="mx-auto max-w-7xl space-y-6">
-                <div className="max-w-3xl space-y-4">
-                    <p className="text-xs uppercase tracking-[0.35em] text-muted">Freelance</p>
-                    <h2 className="text-display text-4xl font-semibold tracking-tight sm:text-5xl">Client work with real stakes</h2>
-                    <p className="text-sm leading-7 text-muted sm:text-base">Rows that feel editorial and expansive, not tiny cards competing for attention.</p>
-                </div>
-                <div className="space-y-3">
-                    {freelanceWork.map((item) => (
-                        <details key={item.client} className="group glass-panel rounded-[1.75rem] p-5 open:p-6">
-                            <summary className="cursor-pointer list-none text-2xl font-medium tracking-tight text-foreground text-display sm:text-3xl">
-                                {item.client}
-                            </summary>
-                            <div className="mt-4 grid gap-2 border-t border-white/10 pt-4 text-sm leading-7 text-muted sm:grid-cols-2">
-                                <p>{item.role}</p>
-                                <p>{item.impact}</p>
-                            </div>
-                        </details>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <div className="space-y-12">
+            {freelanceWork.map((f, i) => (
+                <motion.div
+                    key={f.client}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 + 0.2 }}
+                    viewport={{ once: true }}
+                    className="border-b-2 border-stone-900/10 pb-6 group cursor-crosshair"
+                >
+                    <div className="flex justify-between items-baseline mb-3">
+                        <h4 className="text-2xl font-display font-black uppercase group-hover:text-accent transition-colors group-hover:translate-x-2 duration-300">
+                            {f.client}
+                        </h4>
+                        <span className="text-xs font-mono font-bold text-stone-400">2024-25</span>
+                    </div>
+                    <p className="text-xs font-black uppercase tracking-widest text-stone-500 mb-3">
+                        {f.role}
+                    </p>
+                    <p className="font-medium text-stone-700 group-hover:text-stone-900 transition-colors">
+                        {f.impact}
+                    </p>
+                </motion.div>
+            ))}
+        </div>
     );
 }

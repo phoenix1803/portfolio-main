@@ -19,10 +19,11 @@ const config: Config = {
             },
             fontFamily: {
                 display: ["var(--font-display)", "serif"],
-                body: ["var(--font-body)", "sans-serif"]
+                body: ["var(--font-body)", "sans-serif"],
+                playful: ["var(--font-playful)", "serif"]
             },
             boxShadow: {
-                glow: "0 0 0 1px rgba(168,85,247,0.35), 0 20px 80px rgba(0,0,0,0.45)"
+                glow: "0 0 0 1px rgba(255,77,0,0.35), 0 20px 80px rgba(0,0,0,0.15)"
             },
             keyframes: {
                 marquee: {
@@ -33,23 +34,17 @@ const config: Config = {
                     "0%": { opacity: "0", transform: "translateY(16px) scale(0.98)" },
                     "100%": { opacity: "1", transform: "translateY(0) scale(1)" }
                 },
-                grain: {
-                    "0%, 100%": { transform: "translate3d(0,0,0)" },
-                    "10%": { transform: "translate3d(-1%, -2%, 0)" },
-                    "20%": { transform: "translate3d(-3%, 1%, 0)" },
-                    "30%": { transform: "translate3d(2%, -1%, 0)" },
-                    "40%": { transform: "translate3d(1%, 2%, 0)" },
-                    "50%": { transform: "translate3d(-2%, 1%, 0)" },
-                    "60%": { transform: "translate3d(3%, 0%, 0)" },
-                    "70%": { transform: "translate3d(0%, -2%, 0)" },
-                    "80%": { transform: "translate3d(-1%, 1%, 0)" },
-                    "90%": { transform: "translate3d(2%, -1%, 0)" }
+                wave: {
+                    "0%, 100%": { transform: "rotate(0deg)" },
+                    "25%": { transform: "rotate(-10deg)" },
+                    "50%": { transform: "rotate(10deg)" },
+                    "75%": { transform: "rotate(-10deg)" }
                 }
             },
             animation: {
                 marquee: "marquee 22s linear infinite",
                 floatIn: "floatIn 900ms cubic-bezier(0.16, 1, 0.3, 1) both",
-                grain: "grain 8s steps(10) infinite"
+                wave: "wave 2s infinite"
             },
             backdropBlur: {
                 xl: "24px"
