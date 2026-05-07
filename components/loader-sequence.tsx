@@ -24,12 +24,10 @@ export function LoaderSequence({ onComplete }: { onComplete: () => void }) {
                 if (!isMounted) return;
                 setCurrentIndex(i);
                 
-                // Wait for the text to be visible (2.2s for a more cinematic feel with images)
                 await new Promise(resolve => setTimeout(resolve, 2200));
                 
-                // If it's not the last item, wait for the fade out/in gap (0.8s)
                 if (i < SEQUENCE.length - 1) {
-                    setCurrentIndex(-1); // trigger exit animation
+                    setCurrentIndex(-1);
                     await new Promise(resolve => setTimeout(resolve, 800));
                 }
             }
@@ -38,7 +36,7 @@ export function LoaderSequence({ onComplete }: { onComplete: () => void }) {
                 setIsVisible(false);
                 setTimeout(() => {
                     if (isMounted) onComplete();
-                }, 1200); // Wait for the main loader background fade out
+                }, 1200);
             }
         };
 
@@ -65,10 +63,10 @@ export function LoaderSequence({ onComplete }: { onComplete: () => void }) {
                         transition={{ duration: 1.5, ease: "easeOut" }}
                         className="absolute inset-0 z-0 overflow-hidden"
                     >
-                        <div className="relative w-full h-full opacity-40 grayscale contrast-125 brightness-50">
+                        <div className="relative w-full h-full opacity-30 grayscale contrast-125 brightness-50">
                             <ImagePlayer
                                 images={galleryImages}
-                                interval={150} // Very fast for cinematic strobe effect
+                                interval={120} // Even faster for a more aggressive strobe
                                 renderImage={(src) => (
                                     <div className="relative w-full h-full">
                                         <Image
@@ -84,14 +82,14 @@ export function LoaderSequence({ onComplete }: { onComplete: () => void }) {
                         </div>
                     </motion.div>
 
-                    {/* Central Cinematic Frame */}
-                    <div className="relative z-10 w-full max-w-4xl aspect-[16/9] md:aspect-[21/9] flex items-center justify-center">
-                        {/* Frame Border/Shadow (Brutalist style) */}
+                    {/* Cinematic Letterbox Reveal */}
+                    <div className="relative z-10 w-full flex flex-col items-center justify-center">
+                        {/* Upper Scanner Line */}
                         <motion.div 
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
-                            className="absolute inset-0 border-4 border-[#f5f5f4] shadow-[30px_30px_0_rgba(255,77,0,0.6)] backdrop-blur-[2px]"
+                            initial={{ scaleX: 0, opacity: 0 }}
+                            animate={{ scaleX: 1, opacity: 1 }}
+                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                            className="w-full max-w-2xl h-[1px] bg-accent mb-12 origin-center"
                         />
 
                         {/* Text Overlay */}
@@ -99,18 +97,36 @@ export function LoaderSequence({ onComplete }: { onComplete: () => void }) {
                             {currentIndex >= 0 && (
                                 <motion.div
                                     key={currentIndex}
-                                    initial={{ opacity: 0, y: 30, letterSpacing: "-0.05em" }}
-                                    animate={{ opacity: 1, y: 0, letterSpacing: "0em" }}
-                                    exit={{ opacity: 0, y: -30, letterSpacing: "0.05em" }}
+                                    initial={{ opacity: 0, letterSpacing: "-0.05em", filter: "blur(10px)" }}
+                                    animate={{ opacity: 1, letterSpacing: "0.02em", filter: "blur(0px)" }}
+                                    exit={{ opacity: 0, letterSpacing: "0.05em", filter: "blur(10px)" }}
                                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                                     className="relative px-8 text-center"
                                 >
-                                    <h2 className="text-3xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter text-[#f5f5f4] drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] leading-[0.9]">
+                                    <h2 className="text-3xl md:text-6xl lg:text-8xl font-display font-black uppercase tracking-tighter text-[#f5f5f4] leading-[0.9]">
                                         {SEQUENCE[currentIndex]}
                                     </h2>
                                 </motion.div>
                             )}
                         </AnimatePresence>
+
+                        {/* Lower Scanner Line */}
+                        <motion.div 
+                            initial={{ scaleX: 0, opacity: 0 }}
+                            animate={{ scaleX: 1, opacity: 1 }}
+                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                            className="w-full max-w-2xl h-[1px] bg-accent mt-12 origin-center"
+                        />
+
+                        {/* Minimal Metadata Corner (God-Level touch) */}
+                        <motion.div 
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 0.4 }}
+                            transition={{ delay: 1 }}
+                            className="absolute -bottom-32 text-[10px] font-mono uppercase tracking-[0.5em] text-stone-500"
+                        >
+                            Sequence Initializing...
+                        </motion.div>
                     </div>
 
                     {/* Ambient Noise Layer */}

@@ -7,15 +7,15 @@ import Link from "next/link";
 const CONNECT_LINKS = [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/prakharchandra/" },
     { label: "GitHub", href: "https://github.com/phoenix1803" },
-    { label: "Twitter / X", href: "https://x.com/prakharchandra" },
-    { label: "Instagram", href: "https://instagram.com/prakhar.sketch" },
+    { label: "Kaggle", href: "https://www.kaggle.com/prakhar1803" },
+    { label: "LeetCode", href: "https://leetcode.com/u/prakhar1803" },
+    { label: "Instagram", href: "https://www.instagram.com/prakhar_1803_" },
 ];
 
 const NAV_LINKS = [
-    { label: "Work", href: "/" },
+    { label: "Work", href: "/work" },
     { label: "Gallery", href: "/gallery" },
-    { label: "The Lab", href: "#" },
-    { label: "Research", href: "#" },
+    { label: "Links", href: "/links" },
 ];
 
 export function Footer() {
@@ -75,14 +75,14 @@ export function Footer() {
                             className="bg-[#f7f5f0] p-8 border-4 border-stone-100 shadow-[15px_15px_0_rgba(255,77,0,0.8)] text-stone-900"
                         >
                             <h3 className="text-sm font-black uppercase tracking-widest mb-8 border-b-2 border-stone-900/10 pb-4">
-                                Secure Channel
+                                Direct Line
                             </h3>
                             <form className="space-y-6">
                                 <div>
                                     <label className="block text-[10px] font-black uppercase tracking-widest text-stone-500 mb-2">Email</label>
                                     <input 
                                         type="email" 
-                                        placeholder="Your digital address..." 
+                                        placeholder="prakharchandra1803@gmail.com" 
                                         className="w-full bg-stone-100 border-2 border-stone-900 p-4 text-sm font-bold focus:bg-white focus:outline-none focus:shadow-[4px_4px_0_#ff4d00] transition-all"
                                     />
                                 </div>
@@ -90,12 +90,12 @@ export function Footer() {
                                     <label className="block text-[10px] font-black uppercase tracking-widest text-stone-500 mb-2">Message</label>
                                     <textarea 
                                         rows={4}
-                                        placeholder="Tell me something beautiful, or maybe a secret project idea..." 
+                                        placeholder="Drop a line about a project, an idea, or just say hi..." 
                                         className="w-full bg-stone-100 border-2 border-stone-900 p-4 text-sm font-bold focus:bg-white focus:outline-none focus:shadow-[4px_4px_0_#ff4d00] transition-all resize-none"
                                     />
                                 </div>
                                 <button className="w-full bg-stone-900 text-stone-100 py-4 font-black uppercase tracking-[0.2em] text-xs hover:bg-[#ff4d00] transition-colors shadow-[4px_4px_0_rgba(0,0,0,0.2)] active:translate-y-1 active:shadow-none">
-                                    Broadcast Message
+                                    Send Message
                                 </button>
                             </form>
                         </motion.div>

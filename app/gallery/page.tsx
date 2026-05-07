@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Footer } from "@/components/footer";
@@ -8,14 +8,37 @@ import { ImagePlayer } from "@/components/ui/image-player";
 import { galleryImages } from "@/data/site";
 
 const SHOWCASE_DATA = [
-    { title: "Neuro-Sync AI", desc: "Award-winning real-time data synthesis", img: galleryImages[0] },
-    { title: "Artisan Web Framework", desc: "Performance rendering engine", img: galleryImages[1] },
-    { title: "Quant-Trade", desc: "Sub-millisecond React state architecture", img: galleryImages[2] },
+    { title: "Neuro-Sync AI", desc: "Real-time data synthesis engine", img: galleryImages[0] },
+    { title: "Artisan Framework", desc: "High-performance rendering", img: galleryImages[1] },
+    { title: "Quant-Trade", desc: "Sub-millisecond state architecture", img: galleryImages[2] },
     { title: "Project Phoenix", desc: "Gen AI orchestration layer", img: galleryImages[3] },
 ];
 
 export default function GalleryPage() {
     const sliderRef = useRef<HTMLDivElement>(null);
+    const [isHovered, setIsHovered] = useState(false);
+    const [scrollPosition, setScrollPosition] = useState(0);
+
+    useEffect(() => {
+        let animationFrameId: number;
+        const speed = 1.5;
+
+        const animate = () => {
+            if (!isHovered && sliderRef.current) {
+                setScrollPosition((prev) => {
+                    const newPos = prev + speed;
+                    if (newPos > sliderRef.current!.scrollWidth / 2) {
+                        return 0;
+                    }
+                    return newPos;
+                });
+            }
+            animationFrameId = requestAnimationFrame(animate);
+        };
+
+        animationFrameId = requestAnimationFrame(animate);
+        return () => cancelAnimationFrame(animationFrameId);
+    }, [isHovered]);
 
     return (
         <main id="view-gallery" className="pt-32 pb-20 min-h-screen bg-[#1c1917] text-[#f5f5f4] selection:bg-accent selection:text-white transition-colors duration-500">
@@ -37,25 +60,26 @@ export default function GalleryPage() {
                     transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
                     className="max-w-2xl text-xl font-light text-stone-400 md:ml-auto"
                 >
-                    A curated selection of visual explorations. From competitive engineering showcases to raw, unconstrained artistic sketches.
+                    Curated technical executions and aesthetic experiments.
                 </motion.p>
             </section>
 
             <section className="mb-40">
                 <div className="max-w-screen-2xl mx-auto px-4 md:px-8 border-b border-stone-700 pb-4 mb-12 flex justify-between items-baseline">
-                    <h2 className="text-3xl font-display uppercase font-bold">Competitions & Showcases</h2>
-                    <span className="text-xs tracking-widest uppercase text-stone-500 font-bold hidden md:inline-block">
-                        Drag to scroll →
-                    </span>
+                    <h2 className="text-3xl font-display uppercase font-bold">Showcases</h2>
                 </div>
 
-                <div className="w-full overflow-hidden relative cursor-ew-resize" ref={sliderRef}>
+                <div 
+                    className="w-full overflow-hidden relative cursor-crosshair" 
+                    ref={sliderRef}
+                    onMouseEnter={() => setIsHovered(true)}
+                    onMouseLeave={() => setIsHovered(false)}
+                >
                     <motion.div
-                        drag="x"
-                        dragConstraints={sliderRef}
                         className="flex gap-8 px-4 md:px-8 pb-12 w-max"
+                        style={{ x: -scrollPosition }}
                     >
-                        {SHOWCASE_DATA.map((item, i) => (
+                        {[...SHOWCASE_DATA, ...SHOWCASE_DATA].map((item, i) => (
                             <motion.div
                                 key={i}
                                 className="w-[85vw] md:w-[45vw] lg:w-[35vw] flex-shrink-0 group"
@@ -71,7 +95,7 @@ export default function GalleryPage() {
                                 </div>
                                 <div className="mt-6 flex justify-between items-baseline">
                                     <h3 className="text-2xl font-display font-black uppercase tracking-tight">{item.title}</h3>
-                                    <span className="text-xs font-mono text-stone-500">[{String(i + 1).padStart(2, "0")}]</span>
+                                    <span className="text-xs font-mono text-stone-500">[{String((i % SHOWCASE_DATA.length) + 1).padStart(2, "0")}]</span>
                                 </div>
                                 <p className="text-stone-400 font-light mt-2">{item.desc}</p>
                             </motion.div>
@@ -82,8 +106,7 @@ export default function GalleryPage() {
 
             <section className="max-w-screen-2xl mx-auto px-4 md:px-8 pb-20">
                 <div className="border-b border-stone-700 pb-4 mb-12 flex justify-between items-baseline">
-                    <h2 className="text-3xl font-display uppercase font-bold">Sketches & Art</h2>
-                    <span className="text-xs tracking-widest uppercase text-accent font-bold animate-pulse">Playing</span>
+                    <h2 className="text-3xl font-display uppercase font-bold">Sketches</h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
@@ -105,7 +128,7 @@ export default function GalleryPage() {
                     <div className="md:col-span-4">
                         <h3 className="text-4xl md:text-6xl font-display uppercase font-black tracking-tighter mb-6">Visual Research</h3>
                         <p className="text-stone-400 font-light mb-8 text-lg">
-                            Continuous loop of aesthetic explorations, color theory, and conceptual motion studies.
+                            Motion studies and conceptual loops.
                         </p>
                     </div>
                 </div>

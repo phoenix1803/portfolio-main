@@ -1,7 +1,7 @@
 export const navItems = [
-    { label: "Home", href: "/" },
+    { label: "Work", href: "/" },
     { label: "Gallery", href: "/gallery" },
-    { label: "Quick Links", href: "/links" },
+    { label: "Links", href: "/links" },
 ];
 
 export const heroCopy = [
@@ -119,11 +119,11 @@ export const achievements = [
 
 export const quickLinks = [
     { label: "GitHub", href: "https://github.com/phoenix1803", icon: "Github" },
-    { label: "Kaggle", href: "https://www.kaggle.com/", icon: "BarChart3" },
-    { label: "LeetCode", href: "https://leetcode.com/u/phoenix1803", icon: "Code2" },
+    { label: "Kaggle", href: "https://www.kaggle.com/prakhar1803", icon: "BarChart3" },
+    { label: "LeetCode", href: "https://leetcode.com/u/prakhar1803", icon: "Code2" },
+    { label: "Instagram", href: "https://www.instagram.com/prakhar_1803_", icon: "Instagram" },
     { label: "Pinterest", href: "https://in.pinterest.com/6034kb/", icon: "Pin" },
-    { label: "Instagram", href: "https://instagram.com/", icon: "Instagram" },
-    { label: "Email", href: "mailto:hello@prakharchandra.dev", icon: "Mail" },
+    { label: "Email", href: "mailto:prakharchandra1803@gmail.com", icon: "Mail" },
     { label: "Resume", href: "/resume.pdf", icon: "FileText" },
 ];
 
@@ -134,4 +134,4 @@ export const galleryImages = [
     "https://images.unsplash.com/photo-1705615791178-d32cc2cdcd9c?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
 ];
 
-export const sketchImages = galleryImages;
+export const sketchImages = galleryImages;
