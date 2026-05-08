@@ -24,11 +24,11 @@ export function LoaderSequence({ onComplete }: { onComplete: () => void }) {
                 if (!isMounted) return;
                 setCurrentIndex(i);
                 
-                await new Promise(resolve => setTimeout(resolve, 2200));
+                await new Promise(resolve => setTimeout(resolve, 2000));
                 
                 if (i < SEQUENCE.length - 1) {
                     setCurrentIndex(-1);
-                    await new Promise(resolve => setTimeout(resolve, 800));
+                    await new Promise(resolve => setTimeout(resolve, 600));
                 }
             }
             
@@ -36,7 +36,7 @@ export function LoaderSequence({ onComplete }: { onComplete: () => void }) {
                 setIsVisible(false);
                 setTimeout(() => {
                     if (isMounted) onComplete();
-                }, 1200);
+                }, 1000);
             }
         };
 
@@ -53,86 +53,70 @@ export function LoaderSequence({ onComplete }: { onComplete: () => void }) {
                 <motion.div
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 1.2, ease: [0.8, 0, 0.2, 1] }}
-                    className="fixed inset-0 bg-[#1c1917] text-[#f5f5f4] z-[100] flex items-center justify-center p-6 overflow-hidden"
+                    transition={{ duration: 1, ease: "easeInOut" }}
+                    className="fixed inset-0 bg-stone-100 text-stone-900 z-[100] flex flex-col items-center justify-center overflow-hidden"
                 >
-                    {/* Fast Cinematic Slideshow Background */}
-                    <motion.div 
-                        initial={{ scale: 1.1, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ duration: 1.5, ease: "easeOut" }}
-                        className="absolute inset-0 z-0 overflow-hidden"
-                    >
-                        <div className="relative w-full h-full opacity-30 grayscale contrast-125 brightness-50">
-                            <ImagePlayer
-                                images={galleryImages}
-                                interval={120} // Even faster for a more aggressive strobe
-                                renderImage={(src) => (
-                                    <div className="relative w-full h-full">
-                                        <Image
-                                            src={src}
-                                            alt="Art Background"
-                                            fill
-                                            className="object-cover"
-                                            priority
-                                        />
-                                    </div>
-                                )}
-                            />
-                        </div>
-                    </motion.div>
-
-                    {/* Cinematic Letterbox Reveal */}
-                    <div className="relative z-10 w-full flex flex-col items-center justify-center">
-                        {/* Upper Scanner Line */}
-                        <motion.div 
-                            initial={{ scaleX: 0, opacity: 0 }}
-                            animate={{ scaleX: 1, opacity: 1 }}
-                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-                            className="w-full max-w-2xl h-[1px] bg-accent mb-12 origin-center"
-                        />
-
-                        {/* Text Overlay */}
-                        <AnimatePresence mode="wait">
-                            {currentIndex >= 0 && (
-                                <motion.div
-                                    key={currentIndex}
-                                    initial={{ opacity: 0, letterSpacing: "-0.05em", filter: "blur(10px)" }}
-                                    animate={{ opacity: 1, letterSpacing: "0.02em", filter: "blur(0px)" }}
-                                    exit={{ opacity: 0, letterSpacing: "0.05em", filter: "blur(10px)" }}
-                                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                                    className="relative px-8 text-center"
-                                >
-                                    <h2 className="text-3xl md:text-6xl lg:text-8xl font-display font-black uppercase tracking-tighter text-[#f5f5f4] leading-[0.9]">
-                                        {SEQUENCE[currentIndex]}
-                                    </h2>
-                                </motion.div>
+                    {/* High-Visibility Image Strobe */}
+                    <div className="absolute inset-0 z-0 opacity-40 grayscale contrast-125">
+                        <ImagePlayer
+                            images={galleryImages}
+                            interval={400}
+                            renderImage={(src) => (
+                                <div className="relative w-full h-full">
+                                    <Image
+                                        src={src}
+                                        alt="Archive Background"
+                                        fill
+                                        className="object-cover"
+                                        priority
+                                    />
+                                </div>
                             )}
-                        </AnimatePresence>
+                        />
+                    </div>
 
-                        {/* Lower Scanner Line */}
+                    {/* Premium Minimalist Container (STAYS IN PLACE) */}
+                    <div className="relative z-10 w-full max-w-4xl px-8 md:px-12">
+                        {/* Persistent Anchor Line */}
                         <motion.div 
-                            initial={{ scaleX: 0, opacity: 0 }}
-                            animate={{ scaleX: 1, opacity: 1 }}
-                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-                            className="w-full max-w-2xl h-[1px] bg-accent mt-12 origin-center"
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+                            className="w-full h-[3px] bg-stone-900 mb-8 origin-left"
                         />
 
-                        {/* Minimal Metadata Corner (God-Level touch) */}
-                        <motion.div 
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 0.4 }}
-                            transition={{ delay: 1 }}
-                            className="absolute -bottom-32 text-[10px] font-mono uppercase tracking-[0.5em] text-stone-500"
-                        >
-                            Sequence Initializing...
-                        </motion.div>
+                        {/* Sequence Text (Refined Size) */}
+                        <div className="min-h-[80px] md:min-h-[120px]">
+                            <AnimatePresence mode="wait">
+                                {currentIndex >= 0 && (
+                                    <motion.div
+                                        key={currentIndex}
+                                        initial={{ opacity: 0, x: -10 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        exit={{ opacity: 0, x: 10 }}
+                                        transition={{ duration: 0.5, ease: "easeOut" }}
+                                    >
+                                        <h2 className="text-xl md:text-3xl lg:text-4xl font-display font-black uppercase tracking-widest text-stone-900 leading-tight">
+                                            {SEQUENCE[currentIndex]}
+                                        </h2>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
+
+                        {/* Secondary Anchor (Minimal metadata) */}
+                        <div className="flex justify-between items-center mt-8 border-t border-stone-900/10 pt-4">
+                            <span className="text-[10px] font-mono font-black uppercase tracking-[0.4em] text-stone-400">
+                                P.C Archive // Initialization
+                            </span>
+                            <span className="text-[10px] font-mono font-black uppercase tracking-[0.4em] text-accent">
+                                0{currentIndex + 1}
+                            </span>
+                        </div>
                     </div>
 
-                    {/* Ambient Noise Layer */}
-                    <div className="absolute inset-0 z-20 pointer-events-none opacity-20 mix-blend-overlay">
-                        <div className="w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat opacity-50" />
-                    </div>
+                    {/* Subtle Overlay Vignette */}
+                    <div className="absolute inset-0 z-20 pointer-events-none bg-radial-gradient from-transparent to-stone-100/30" />
                 </motion.div>
             )}
         </AnimatePresence>

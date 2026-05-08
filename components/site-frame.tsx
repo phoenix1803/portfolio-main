@@ -6,6 +6,7 @@ import { Navigation } from "@/components/navigation";
 import { MusicPlayer } from "@/components/music-player";
 import { useAppState } from "@/app/providers";
 import { LenisProvider } from "@/components/lenis-provider";
+import { CustomCursor } from "@/components/custom-cursor";
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
     const { introComplete, setIntroComplete } = useAppState();
@@ -32,10 +33,11 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
 
     return (
         <LenisProvider>
+            <CustomCursor />
             <div className="relative min-h-screen overflow-x-clip">
                 {!introComplete ? <LoaderSequence onComplete={() => setIntroComplete(true)} /> : null}
                 {introComplete && <Navigation />}
-                <div className="relative z-10 pt-20">{children}</div>
+                <div className="relative z-10">{children}</div>
                 {introComplete && <MusicPlayer />}
             </div>
         </LenisProvider>

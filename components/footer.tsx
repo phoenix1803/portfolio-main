@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -19,13 +19,14 @@ const NAV_LINKS = [
 ];
 
 export function Footer() {
+    const [mood, setMood] = useState("Architectural");
     const line1 = "Let's";
     const line2 = "Talk.";
 
     return (
         <footer
             id="footer"
-            className="bg-[#1a1a1a] text-[#f7f5f0] pt-40 pb-12 px-4 md:px-8 border-t-[30px] border-accent relative overflow-hidden"
+            className="bg-[#1a1a1a] text-[#f7f5f0] pt-40 pb-0 px-4 md:px-8 border-t-[30px] border-accent relative overflow-hidden"
         >
             <div className="max-w-screen-2xl mx-auto relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-end mb-32">
@@ -154,10 +155,31 @@ export function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-40 pt-8 border-t border-stone-800 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-mono uppercase tracking-[0.3em] text-stone-600">
-                    <span>V4.0.0 "GOD-LEVEL" EDITION</span>
-                    <span>BUILT WITH NEXT.JS & TURBO</span>
-                    <span>STATUS: ALL SYSTEMS NOMINAL</span>
+                {/* Fun & Playful Section: The Mood Switcher */}
+                <div className="mt-40 pt-12 border-t border-stone-800 flex flex-col items-center justify-center">
+                    <div className="flex flex-wrap justify-center gap-6 md:gap-12">
+                        {["Institutional", "Experimental", "Archival", "Visceral"].map((m) => (
+                            <motion.button
+                                key={m}
+                                onClick={() => setMood(m)}
+                                whileHover={{ scale: 1.1, rotate: 2 }}
+                                whileTap={{ scale: 0.9 }}
+                                className={`text-2xl md:text-4xl font-playful tracking-wide transition-all ${
+                                    mood === m ? "text-accent underline underline-offset-8" : "text-stone-600 hover:text-stone-300"
+                                }`}
+                            >
+                                {m}
+                            </motion.button>
+                        ))}
+                    </div>
+                    <motion.div 
+                        key={mood}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="mt-8 text-[10px] font-mono uppercase tracking-[0.5em] text-stone-700"
+                    >
+                        Current Frequency: {mood.toUpperCase()} MODE ACTIVE
+                    </motion.div>
                 </div>
             </div>
 

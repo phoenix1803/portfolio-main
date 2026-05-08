@@ -29,6 +29,12 @@ body {
     border-color: var(--border-subtle);
 }
 
+@media (min-width: 768px) {
+    a, button, [role="button"], .cursor-plus {
+        cursor: none !important;
+    }
+}
+
 ::selection {
     background: var(--accent-brand);
     color: #fff;

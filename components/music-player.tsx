@@ -7,6 +7,7 @@ import { Play, Pause, SkipBack, SkipForward, Music2, Volume2, Radio } from "luci
 const PLAYLIST = [
     {
         title: "Let's Get Lost (Rework)",
+        artist: "Devon Baldwin",
         url: "/audio/lets-get-lost.mp3"
     }
 ];
@@ -23,21 +24,13 @@ export function MusicPlayer() {
 
     useEffect(() => {
         const audio = audioRef.current;
-
-        if (!audio) {
-            return;
-        }
-
+        if (!audio) return;
         audio.volume = volume;
     }, [volume]);
 
     useEffect(() => {
         const audio = audioRef.current;
-
-        if (!audio) {
-            return;
-        }
-
+        if (!audio) return;
         audio.currentTime = 0;
         setPlayed(0);
         setDuration(0);
@@ -46,10 +39,7 @@ export function MusicPlayer() {
 
     useEffect(() => {
         const audio = audioRef.current;
-
-        if (!audio) {
-            return;
-        }
+        if (!audio) return;
 
         const playAudio = async () => {
             try {
@@ -93,35 +83,21 @@ export function MusicPlayer() {
     const handleSeekChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const nextFraction = parseFloat(e.target.value);
         const audio = audioRef.current;
-
         setPlayed(nextFraction);
-
         if (audio && duration > 0) {
             audio.currentTime = nextFraction * duration;
         }
     };
 
-    const handleSeekMouseUp = (e: any) => {
-        setSeeking(false);
-    };
-
     const handleTimeUpdate = () => {
         const audio = audioRef.current;
-
-        if (!audio || seeking) {
-            return;
-        }
-
+        if (!audio || seeking) return;
         setPlayed(audio.duration > 0 ? audio.currentTime / audio.duration : 0);
     };
 
     const handleLoadedMetadata = () => {
         const audio = audioRef.current;
-
-        if (!audio) {
-            return;
-        }
-
+        if (!audio) return;
         setDuration(audio.duration || 0);
     };
 
@@ -134,9 +110,9 @@ export function MusicPlayer() {
         <>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="fixed bottom-6 right-6 z-[100] w-12 h-12 bg-stone-100 border-[3px] border-stone-900 rounded-full flex items-center justify-center shadow-[4px_4px_0_#1a1a1a] hover:shadow-[6px_6px_0_#ff4d00] hover:-translate-y-1 transition-all group"
+                className="fixed bottom-6 right-6 z-[100] w-16 h-16 bg-stone-100 border-[3px] border-stone-900 rounded-full flex items-center justify-center shadow-[4px_4px_0_#1a1a1a] hover:shadow-[6px_6px_0_#ff4d00] hover:-translate-y-1 transition-all group"
             >
-                <Music2 className="w-6 h-6 text-stone-900 group-hover:scale-110 transition-transform" />
+                <Music2 className="w-8 h-8 text-stone-900 group-hover:scale-110 transition-transform" />
             </button>
 
             <audio
@@ -163,7 +139,7 @@ export function MusicPlayer() {
                         <div className="flex justify-between items-center mb-4 border-b-2 border-stone-900/10 pb-3">
                             <div className="flex items-center gap-1.5">
                                 <Radio className="w-3 h-3 text-accent animate-pulse" />
-                                <span className="text-[8px] font-black uppercase tracking-widest text-stone-900">Radio / Live</span>
+                                <span className="text-[8px] font-black uppercase tracking-widest text-stone-900">Radio</span>
                             </div>
                             <div className="flex gap-[1px] items-end h-3 transition-opacity">
                                 {[1, 2, 3, 4].map((i) => (
@@ -200,13 +176,19 @@ export function MusicPlayer() {
                                     value={played}
                                     onMouseDown={() => setSeeking(true)}
                                     onChange={handleSeekChange}
-                                    onMouseUp={handleSeekMouseUp}
+                                    onMouseUp={() => setSeeking(false)}
                                     className="absolute w-full h-1.5 bg-stone-200 border-[2px] border-stone-900 appearance-none outline-none cursor-pointer z-10"
                                 />
                                 <div
                                     className="absolute h-1.5 bg-accent border-y-[2px] border-stone-900 pointer-events-none"
                                     style={{ width: `${played * 100}%` }}
                                 />
+                            </div>
+                            {/* Artist Name Placement */}
+                            <div className="flex justify-end mt-2">
+                                <span className="text-[8px] font-mono font-black uppercase tracking-[0.2em] text-accent/80 italic">
+                                    {PLAYLIST[trackIdx].artist}
+                                </span>
                             </div>
                         </div>
 
@@ -216,9 +198,9 @@ export function MusicPlayer() {
                             </button>
                             <button
                                 onClick={togglePlay}
-                                className="w-14 h-14 bg-stone-900 text-stone-100 border-[3px] border-stone-900 rounded-full flex items-center justify-center hover:bg-accent hover:scale-105 transition-all shadow-[4px_4px_0_#1a1a1a] active:translate-y-1 active:shadow-none"
+                                className="w-18 h-18 bg-stone-900 text-stone-100 border-[4px] border-stone-900 rounded-full flex items-center justify-center hover:bg-accent hover:scale-105 transition-all shadow-[6px_6px_0_#1a1a1a] active:translate-y-1 active:shadow-none"
                             >
-                                {isPlaying ? <Pause className="w-6 h-6 fill-current" /> : <Play className="w-6 h-6 fill-current ml-1" />}
+                                {isPlaying ? <Pause className="w-10 h-10 fill-current" /> : <Play className="w-10 h-10 fill-current ml-1" />}
                             </button>
                             <button onClick={nextTrack} className="text-stone-900 hover:text-accent transition-colors">
                                 <SkipForward className="w-6 h-6 fill-current" />

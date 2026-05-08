@@ -17,7 +17,7 @@ export function FreelanceList() {
                     className="border-b-2 border-stone-900/10 pb-6 group cursor-crosshair"
                 >
                     <div className="flex justify-between items-baseline mb-3">
-                        <h4 className="text-2xl font-display font-black uppercase group-hover:text-accent transition-colors group-hover:translate-x-2 duration-300">
+                        <h4 className="text-2xl font-display font-black uppercase group-hover:text-accent transition-all group-hover:translate-x-6 duration-700 ease-[0.16,1,0.3,1]">
                             {f.client}
                         </h4>
                         <span className="text-xs font-mono font-bold text-stone-400">2024-25</span>

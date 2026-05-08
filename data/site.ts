@@ -10,6 +10,15 @@ export const heroCopy = [
     "That perspective shapes every interface I design and every model I ship.",
 ];
 
+export const experience = [
+    {
+        role: "Fellowship",
+        company: "United Nations",
+        period: "2024 - Present",
+        description: "Engaging in high-level strategic initiatives and developmental frameworks within a global context."
+    }
+];
+
 export const projects = [
     {
         id: "gen-ai-storyboard",
@@ -42,16 +51,6 @@ export const projects = [
         liveUrl: "https://ayurchenko.xyz/",
         techStack: ["WebGL", "Canvas", "Motion", "Accessibility"],
     },
-    {
-        id: "prompt-ops",
-        title: "Prompt Ops Toolkit",
-        category: "Gen AI",
-        summary: "A set of reusable prompt flows for structured AI output across product, research, and content tasks.",
-        image: "https://images.unsplash.com/photo-1484417894907-623942c8ee29?q=80&w=1200&auto=format&fit=crop",
-        repositoryUrl: "https://github.com/phoenix1803",
-        liveUrl: "https://ayurchenko.xyz/",
-        techStack: ["LLMs", "Prompting", "Automation", "UX Writing"],
-    },
 ];
 
 export const freelanceWork = [
@@ -64,11 +63,6 @@ export const freelanceWork = [
         client: "AI Product Prototype",
         role: "Built an MVP for a prompt-to-content platform for a startup founder.",
         impact: "Turned concept sketches into a working product used in stakeholder demos.",
-    },
-    {
-        client: "Portfolio Revamp",
-        role: "Reframed a developer brand into an expressive, modern interface.",
-        impact: "Improved clarity of services, case studies, and contact conversion paths.",
     },
 ];
 
@@ -87,13 +81,21 @@ export const conferencePapers = [
         abstract: "A structured analysis of motion, hierarchy, and user perception in developer portfolios.",
         link: "https://example.com/paper-2.pdf",
     },
+];
+
+export const technicalSkills = [
     {
-        year: 2023,
-        title: "A Practical Guide to Editorial Interfaces for Engineers",
-        venue: "Frontend Research Notes",
-        abstract: "How to blend personality, usefulness, and accessibility without defaulting to template aesthetics.",
-        link: "https://example.com/paper-3.pdf",
+        category: "Development",
+        skills: ["Next.js", "TypeScript", "React", "Node.js", "Tailwind CSS", "Framer Motion", "PostgreSQL", "Turbo"]
     },
+    {
+        category: "AI / ML",
+        skills: ["TensorFlow", "PyTorch", "OpenAI API", "Hugging Face", "LLM Fine-tuning", "Computer Vision", "Scikit-Learn"]
+    },
+    {
+        category: "Design",
+        skills: ["Figma", "Brutalist UX", "Editorial Layout", "Motion Design", "Visual Storytelling"]
+    }
 ];
 
 export const achievements = [
@@ -115,6 +117,23 @@ export const achievements = [
         value: "Multiple wins",
         icon: "Trophy",
     },
+];
+
+export const education = [
+    {
+        degree: "B.Tech CSE",
+        institution: "MSIT",
+        period: "2024 - 2028",
+        metrics: "9.2 CGPA",
+        description: "Focusing on advanced computational theory and deep learning applications in human-centered systems."
+    },
+    {
+        degree: "10+2 Secondary Education",
+        institution: "Kendriya Vidyalaya Janakpuri",
+        period: "2022 - 2024",
+        metrics: "12th: 92.2% // 10th: 94.4%",
+        description: "Completed secondary education with a focus on Physics, Chemistry, and Mathematics. Graduated with top honors in 2022 (10th) and 2024 (12th)."
+    }
 ];
 
 export const quickLinks = [
